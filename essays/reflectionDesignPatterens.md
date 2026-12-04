@@ -1,96 +1,102 @@
 ---
 layout: essay
 type: essay
-title: "Title"
+title: "Patterns That Keep Software Afloat"
 # All dates must be YYYY-MM-DD format!
 date: 2026-12-03
-published: false
+published: ture
 labels:
+  - Design Patterns
   - Software Engineering
-  - HTML
-  - CSS
-  - Bootstrap 5
-  - UI Frameworks
+  - Next.js
+  - Manoa Notes Exchange
+  - GitHub Desktop
 ---
 
-When starting with UI frameworks, I felt pretty good doing the exercise from FreeCodeCamp, but as I started on other assignments during this course, I felt like more problems were showing up more frequently. When I first started using Bootstrap 5, I thought it would help make building websites faster and easier for me because of the new shortcuts you could do with it. But I instead had to learn a lot of different class names, understand Bootstrap’s new layout system, and troubleshoot why some of my CSS code stopped working. When learning Bootstrap, it felt similar to learning a whole new programming language with how many different things I had to learn, like what works and what doesn't. However, after using Bootstrap to redesign web pages, I began to understand the importance of UI frameworks because you can actively see the changes to your website as you code, which is a feature I really enjoyed. I learned during this course that Bootstrap does not replace HTML or CSS, but it provides tools that are helpful for future developers to use to create organized, polished, and responsive websites without having to build every component from the beginning.
+When getting into software engineering, I thought the term “design patterns” meant the visual design of a website, like its colors, fonts, layout, navbar, and footer. Then, when I started working on Manoa Notes Exchange, I thought a design pattern was something like making sure to use the same shade of green throughout the website or making sure every page follows the same theme. But as I continued working on this final project, I learned that design patterns are used to describe common ways of organizing code and solving problems that past developers have experienced while working in a group or on a big project.
 
-## My First Experience With Bootstrap 5
+When thinking about design patterns, it reminds me of building a waʻa, or in English, a canoe. When building a waʻa for the first time, you could try figuring out how to carve the wood or which piece goes where and hope that it will float. But the ancestors who built these canoes have already learned the most efficient way possible to make the wa’a. They understand where to hull, knows what the ʻiako, and ama purposes is, and how different parts come together.  They already faced their own challenges while making it, and we can use what they learn to improve how we make a wa’a next time. The builder can still make the final decisions about the design, but they do not need to relearn or discover every solution from the beginning. Software developers do something similar with design patterns. Instead of solving every programming problem from the beginning, they can use existing approaches that have already worked in other projects. Then use them to improve the flow of their own project. A design pattern is not a complete plan or a piece of code that can be copied into every software development assignment. It is more like a blueprint or guide that explains how different parts of a project should be organized and communicate with each other.
 
-My first experiences with Bootstrap involved rebuilding websites such as our first assignment, where we had to build a browser-history page and 5 different Navbars. Before we got started with Bootstrap, I first used regular HTML elements and wrote my own CSS rules to control their appearance, spacing, colors, and position on the page. This gave me more control over the design of the page, but it also meant that I had to create the layout from scratch. As the pages became more complex, my CSS became longer and more difficult to organize, like when I needed to create columns, navigation bars, or responsive buttons as well. For example, when I was doing it on FreeCodeCamp, I used properties such as flex, float, width, and margin to position content.
+## Finding Patterns in Our Own Project
 
-When I converted the browser-history page to Bootstrap, I had to replace some of my custom layout classes with Bootstrap classes. To place the three browser descriptions into columns, I used Bootstrap’s grid system:
+Initially, I did not realize that my groupmates and I were already using design patterns while working on Manoa Notes Exchange. I expected to see different outlines or a formal way of doing things. But once I started looking at how our project was organized, I realized that React, Next.js, Prisma, and Auth.js already encouraged us to use these ideas. Our project, Manoa Notes Exchange, is a website that allows UH Mānoa students to find and share study materials for their different courses that they're in. Users can search for courses, upload material, bookmark resources, save courses, report content, and rate it. Administrators have additional controls for managing users, courses, semester offerings, and reported materials. All of these features could have been written inside a few very large files, but that would make the application difficult to understand, hard to change, and frustrating to use while working in a group. As we added more pages and features, we needed ways to keep our code organized. The patterns used in the project, like making different issues that we assigned ourselves, helped us separate responsibilities instead of allowing everything to become connected in one large subsection of code.
 
-```html
-<div class="row">
-  <section class="col">Internet Explorer content</section>
-  <section class="col">Firefox content</section>
-  <section class="col">Chrome content</section>
-</div>
-```
+## Building the Website From Components
 
-The row class creates a horizontal row, while each col class creates an equal-width column inside it. The result only required a few classes, but understanding why they worked took time. 
+The main pattern I saw the most while working on our project is the Component pattern. React applications are created by separating a website into smaller reusable components that can be called later in other pages. For example, instead of writing the same navigation bar, footer, form, or card on every single page, which would cause a lot of confusion and a lot of coding headaches, all we have to do is create the component once and then reuse it wherever it is needed.
 
-I also used Bootstrap’s float-start class to place each browser logo beside its description:
+For example, our Navbar.tsx, which is what I worked on the most, is a component that controls our site's navigation links at the top of the website. It also displays links such as My Home, Search Courses, and Upload when a user is signed in. If the signed-in user is an administrator, the component also displays the Admin link. Our Navbar also has our site logo and design backdrop that makes our site more interesting.
+
+Here is a dumbed-down example of this:
 
 ```html
-<img class="float-start" src="firefox-logo.png" alt="Firefox logo" width="100">
+{currentUser && (
+  <>
+    <Nav.Link href="/home">My Home</Nav.Link>
+    <Nav.Link href="/search">Search Courses</Nav.Link>
+    <Nav.Link href="/upload">Upload</Nav.Link>
+  </>
+)}
+
+{currentUser && role === 'ADMIN' && (
+  <Nav.Link href="/admin">Admin</Nav.Link>
+)}
 ```
 
-## When Convenient Classes Become Confusing
+This component can be shown on every page through the main application layout. If we want to change the name of a link or add a new page, we can update the navbar in one place instead of having to search through every page of the website.
 
-One of Bootstrap’s pros is that it has a large collection of utility classes, but that is also one of the reasons why if was so confusing for me at first. Classes such as mt-5, pt-5, px-0, float-start, and justify-content-end are very helpful once I started understanding their meanings and how they translated to the website. At first, they looked like random abbreviations, so it was confusing for me to figure out what each of them did. For example, mt-5 adds margin to the top of an element, while pt-5 adds padding to the top. The class px-0 removes horizontal padding, and justify-content-end moves content toward the end of a flex container like a Navbar or footer. Learning the distinction of these patterns made Bootstrap way easier for me to use for assignments, but I had to go back to resources for this course to check what they did while I was coding.
+Also, our Footer.tsx follows the same pattern as the Navbar.tsx. We created one footer component containing the project description, course links, upload link, privacy link, project home page, and GitHub organization. Before using reusable components, I was trying to make sure to repeat the same HTML on multiple pages. This caused a lot of problems in the past because I would update one copy and forget to update the others, or I would be rushing to add my HTML on each page and then forget to save it on each page, which caused me to have to redo it again because it didnt save. The Component pattern helped prevent this problem and made our website more consistent.
 
-I also experienced times where Bootstrap changed the appearance of elements that I had already styled in my CSS. This happened because Bootstrap comes with its own style rules, so I quickly learned that the order of the stylesheet links matters. Placing my stylesheet after Bootstrap allows my custom rules to override Bootstrap when both styles have equal parameters:
+## Sharing One Database Connection
+
+Another pattern in Manoa Notes Exchange is the Singleton pattern. A Singleton is used when an application should have one shared instance of something instead of creating a new copy every time it is needed. Our project uses Prisma to communicate with the PostgreSQL database. The Prisma setup creates and exports one configured client:
 
 ```html
-  <link href="bootstrap.min.css" rel="stylesheet">
-  <link href="style.css" rel="stylesheet">
+const adapter = new PrismaPg({ connectionString });
+const prisma = new PrismaClient({ adapter });
+
+export { prisma };
 ```
 
-This taught me that frameworks do not remove the need to understand CSS and that I still have to understand specificity, inheritance, margins, padding, and other CSS concepts to use Bootstrap and CSS both successfully.
+Other files can import this Prisma client when they need access to users, courses, materials, instructors, bookmarks, or semester offerings.
 
-## Using Both HTML and CSS
+Without this shared setup, every file could create its own Prisma client and database connection. That would repeat configuration code and could create more connections than the application needs. By placing the setup in one file, the project has one consistent way to communicate with the database.
 
-HTML and CSS code do provide complete control over a website and the contents that you add to the website. For a small page, writing custom CSS is easier than learning Bootstrap or a whole framework. A simple personal profile, article, or restaurant menu may not need Bootstrap at all. The challenges I faced during this course were when I had to create a larger website like IslandSnow or create a whole website through Bootstrap 5. Something I faced when doing this was repeatedly creating the same buttons, navigation bars, columns, forms, dropdowns, and spacing rules. Which caused my websites to look very cluttered and completely wrong when compared to how it actually supposed to look. I also need to ensure that these components work on different screen sizes, like when a user condenses the website. Coding and testing all these styles manually takes a lot of time when you're trying to finish an assignment. But Bootstrap helps provide reusable solutions for many of these common problems that I was facing before. For example, its navbar component already includes classes for alignment, colors, expansion, and behavior. Its dropdown component provides the necessary structure for a working menu with different places it takes you when your using a website. Instead of creating everything from the beginning, I was able to start with a tested component and customize it to better fit how I wanted my final website to turn out.
+The Singleton pattern is helpful in this situation, but I also learned that it should not be used for everything. A database client makes sense as a shared resource. Information that belongs to an individual user, form, or page should not automatically become one global object. The pattern is useful when it solves a specific problem, not just because a developer knows its name.
 
-During the IslandSnow assignment, I used Bootstrap Icons and a dropdown to create a top navigation bar containing social-media links, account controls, and a shopping cart:
+## Hiding Complicated Steps Behind Server Actions
+
+The server actions in dbActions.ts remind me of the Facade pattern. A facade provides a simpler way to access a more complicated system. The user of the facade does not need to understand every internal step as long as they know how to use its public function.
+
+For example, when someone uploads course material, the form calls our addMaterial server action. Behind the action, several things have to happen. The application must check whether the user is signed in, validate the form, find the user in the database, verify the selected course offering, and create the material.
+
+The form does not perform all of these operations itself. It sends the information to one function and receives either a successful result or an error message, which makes it super helpful when troubleshooting:
 
 ```html
-<li class="nav-item dropdown p-1">
-  <a
-    class="nav-link dropdown-toggle"
-    href="#"
-    data-bs-toggle="dropdown"
-  >
-    <i class="bi bi-cart"></i>
-    My Cart
-  </a>
-
-  <ul class="dropdown-menu">
-    <li>
-      <span class="dropdown-item-text">
-        Your cart is currently empty.
-      </span>
-    </li>
-  </ul>
-</li>
+  export type AddMaterialResult =
+  | { ok: true }
+  | { ok: false; message: string };
 ```
-Creating this feature with only HTML and CSS would require way more coding, styling, and custom scripts depending on how complex it is. Bootstrap supplied most of the behavior, parameters, and rules, which allowed me to focus on the page’s content and overall design.
 
-## Software Engineering Benefits
+This made our form code easier to follow because it did not need to contain authentication, validation, and database code all in the same file. It also improved security because important checks happen on the server instead of us just trusting the information sent by the browser. We use a similar approach for actions such as creating users, adding course offerings, changing passwords, and bookmarking materials. The server actions give the rest of our application a simpler way to go through these different processes.
 
-UI frameworks also provide software engineering benefits beyond just appearance it also helps you be consistent when coding. When you can use the same button, navbar, grid, and spacing classes, the website follows a shared visual system which makes it easier to replicate or create your own websites. This becomes especially valuable when multiple people work on the same project because without a framework, one developer might create a button using padding and margins that are completely different from another developer’s button. This is why Bootstrap is so useful: it gives a team a common vocabulary and coding language to follow when coding together. If someone uses btn btn-dark, another developer can quickly understand the component’s basic appearance and purpose, which can allow them to add more or change it depending on how the group wants it to look.
+## Keeping Different Responsibilities Separate
 
-Frameworks also reduce the use of repeated code because instead of creating a new CSS rule for every element, developers can reuse existing classes to make it easier to classify. This makes the project easier to update because fewer custom rules need to be maintained or followed. Bootstrap’s documentation and resources are another advantage of this framework. A new group member joining a project that has work done to it can look up a component and understand how it is expected to work with its documentation. I also made the distinction that a developer does not have to reverse-engineer every style created by the original team. But Bootstrap does have flaws, like it can make HTML files more crowded with class names, making it harder for a developer to find what they want to fix, but a quick solution to this is just commenting on your code for the different sections. Another flaw is that someone may depend too heavily on the framework, which can cause the user to create websites that look similar to every other Bootstrap site. A framework is most useful when developers can understand it as a blueprint rather than a replacement for how they make design decisions.
+Manoa Notes Exchange also follows a layered structure. Our pages and components handle what the user sees. Server actions handle application behavior and database changes. Prisma handles stored data, while Auth.js manages authentication and session information. This structure shares ideas with Model-View-Controller, even though a Next.js project does not follow traditional MVC exactly. Prisma models represent the application’s stored information. React components act as the view, and server actions perform some of the work normally associated with controllers.
 
-## Finding the Right Balance
+Separating these responsibilities made the project easier for our team to work on. A person changing the appearance of a course card should not need to rewrite the database model. Someone changing a database query should not need to redesign the entire page. The layers still communicate with one another, but each part has a more specific responsibility. I also learned that we should not force a pattern into the project just so we can say we used it. A design pattern should solve an actual problem. Giving every file the name of a pattern would not automatically make the code organized. The pattern only becomes useful when its structure helps developers understand, reuse, or change the application.
 
-In my opinion, I don't think that Bootstrap should be used to create every website. Also, if a page is very small or requires a unique design, custom HTML and CSS may be the better choice. A framework introduces extra files, conventions, and styles that may not be necessary for a simple project. However, for websites containing repeated components, responsive layouts, or multiple developers, Bootstrap becomes a much more valuable tool. Although the initial learning process was frustrating at first, the time I spent learning this framework helped me save time on other assignments during this course. I believe the best approach is to combine Bootstrap with custom CSS. Bootstrap can manage the grid, navigation bar, spacing, buttons, and responsive behavior. Custom CSS can then provide the colors, fonts, and other details that give the website its own identity and help you make it your own.
+## Why Choosing the Right Patterns Matters
+
+Design patterns give developers a shared vocabulary and help reduce repeated code, especially when multiple people are working on the same project. During the development of Manoa Notes Exchange, different team members worked on authentication, database tables, course pages, upload forms, bookmarks, and administrative features. Using reusable components and separating responsibilities made it easier to combine our work. Instead of rewriting the navbar and footer on every page, we reused their components. We also imported one shared Prisma client instead of creating a new database connection in every file, while server actions handled authentication, validation, and database operations outside of our forms.
+
+However, learning the names of patterns such as Singleton, Observer, and Component is not enough. Developers also need to understand what problem each pattern solves and whether it is appropriate for their project. Using too many layers can make a small application confusing, while turning everything into a Singleton can create global state that is difficult to test. Similar to Bootstrap, design patterns should be treated as useful tools rather than rules that must always be followed.
+
+Working on Manoa Notes Exchange showed me that design patterns are not only ideas found in textbooks. We used them in a real project, even when we did not immediately recognize their names. Components helped us reuse interface elements, the Singleton pattern gave us one Prisma client, server actions acted as facades, and React state followed ideas from the Observer pattern. These patterns were useful because they solved actual problems in our project, not simply because they had recognizable names.
 
 ## Conclusion
 
-My experience with Bootstrap 5 was both frustrating and valuable. At first, the class names and component structures felt like extra rules that made HTML more complicated. I often questioned if writing regular CSS would be faster. Even so, as I continued using Bootstrap, its organization and structure started to make more sense to me. Classes such as container, row, col, float-start, and justify-content-end allowed me to create layouts with less custom CSS while also making it easier for me to change. Building the browser-history columns and IslandSnow navigation bar showed me how the reusable components of Bootstrap can greatly speed up the work spent on my code. UI frameworks require me to put in some time, but they provide consistency, responsive design, reusable components, and less repeated code in return. Bootstrap doesn't just eliminate the need to learn and understand HTML and CSS, which is why I think I enjoyed it better. Understanding these coding languages makes Bootstrap easier to use and implement. I would not say that Bootstrap makes website development easy; instead, it makes web-development problems more manageable by giving developers reusable tools that can be applied across future projects. Although Bootstrap was difficult to understand at first, the effort I invested in understanding it will help me complete future assignments in this class and build my own functioning websites outside this class.
+When I first learned about design patterns, I thought they were pieces of code that developers copied into their projects, but I now understand that they are proven approaches for organizing software and solving common problems. In Manoa Notes Exchange, the Component pattern organized our navbar, footer, forms, and cards; the Singleton pattern gave us a shared Prisma client; server actions acted as Facades; and React state followed the Observer pattern. Similar to building a waʻa, each part of the application has its own purpose but must connect correctly with the others. Design patterns did not build the project for us, but they gave us useful starting points and helped me better understand and explain how our code works.
 
 ## Own Choice Assignment Submission
 
