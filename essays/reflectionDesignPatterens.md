@@ -98,9 +98,5 @@ Working on Manoa Notes Exchange showed me that design patterns are not only idea
 
 When I first learned about design patterns, I thought they were pieces of code that developers copied into their projects, but I now understand that they are proven approaches for organizing software and solving common problems. In Manoa Notes Exchange, the Component pattern organized our navbar, footer, forms, and cards; the Singleton pattern gave us a shared Prisma client; server actions acted as Facades; and React state followed the Observer pattern. Similar to building a waʻa, each part of the application has its own purpose but must connect correctly with the others. Design patterns did not build the project for us, but they gave us useful starting points and helped me better understand and explain how our code works.
 
-## Own Choice Assignment Submission
-
-<img width="1400px" class="rounded float-start pe-4" src="../img/ownchoice-HookedUpHawaii.png">
-
 ## AI Use
 I used Grammarly to review my spelling, formatting, grammar, and sentence structure to ensure that my essay was cohesive, organized, and easy to read. It also helped me identify spelling errors and improve the flow between my ideas while still having my own voice in my writing style.
