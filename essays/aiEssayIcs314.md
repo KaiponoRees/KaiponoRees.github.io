@@ -13,8 +13,6 @@ labels:
   - Github Co-Pilot
 ---
 
-<img width="750px" class="rounded float-start pe-4" src="../img/types_of_patterns.png">
-
 ## I. Introduction
 
 For me, artificial intelligence has become a huge part of my education, especially in this software engineering class. AI tools have helped me understand code, find errors, come up with tests, organize project requirements, and figure out possible ways to approach assignments and projects. This has been especially helpful when I get stuck on one small error that prevents the rest of my project or WOD from working. Instead of spending hours stuck in the same place, AI can help point me in the right direction so I can continue working on the larger task. However, I have also learned that getting a working answer from AI does not always mean that I understand why the answer works or that I could recreate it by myself.
@@ -87,7 +85,9 @@ Quality assurance was one of the most useful ways I used AI during ICS 314. When
 
 For example, one of our Playwright tests failed because getByLabel('Instructor') resolved to two elements. I asked ChatGPT to explain the strict-mode violation. It suggested using a more specific locator, such as:
 
-adminPage.getByLabel('Instructor', { exact: true })
+```html
+  adminPage.getByLabel('Instructor', { exact: true })
+```
 
 I then changed the test and ran it again in Chromium, Firefox, and WebKit to make sure the issue was actually fixed. In another situation, TypeScript warned me that updatedAt was defined but never used. ChatGPT helped me identify where the variable came from, but I still had to decide whether I should remove it or whether I had forgotten to display it.
 
@@ -99,14 +99,41 @@ Another major way I used AI was for project planning. Some of our GitHub issues 
 
 I also used AI during the email-validation unit-testing activity. The first version accepted a dollar sign when it should not have, while my next correction became too strict and rejected valid characters such as plus signs, apostrophes, and exclamation points. The instructor tests helped me identify these mistakes and improve the function. This experience showed me that AI can provide code that looks correct while still misunderstanding the requirements. AI gave me a useful starting point, but the Jest tests were what actually proved whether the implementation worked correctly.
 
-## Building the Website From Components
+## Impact on Learning and Understanding
 
-## Sharing One Database Connection
+The biggest impact of AI on my learning in ICS 314 was primarily positive, but it depended on how I used it and the questions I used to ask AI. AI was a big help in allowing me to ask questions immediately when I became confused instead of asking someone else and waiting for their response, and it helped prevent small errors in my code from affecting my progress. It also gave me exposure to features that I definitely couldn't have completed as quickly on my own, like Prisma relationships, server actions, authentication checks, and Playwright tests. AI made it easier for me to move past something before completely understanding it. There were many times when a solution AI gave me would work, but I know that I'm not learning anything from it and that I would not have been able to do this code again without its help. 
 
-## Hiding Complicated Steps Behind Server Actions
+So the most useful process for me to actually learn was when I first attempted the problem, asked a smart question, looked at the code as a suggestion, and tested the result while also making my own changes and tweaks. The email-validation assignment was a great example of this because AI did help create the starting implementation, but the failed instructor tests showed exactly where its assumptions were wrong. So making sure to focus on and fix those failures helped me understand the rules better than simply receiving a correct solution would have.
 
-## Keeping Different Responsibilities Separate
+## IV. Practical Applications
 
-## Why Choosing the Right Patterns Matters
+Outside ICS 314, I have used AI in other math/CompSci courses and personal projects for ROTC as well. In my computer graphics work, AI helped me understand particle systems, animation timing, and how to structure my scenes to give the viewer the best experience. I still had to run the animation, look at what was happening, and adjust the values and keyframes myself because the AI could not perfectly show how the final scene would look. AI has also helped me with math courses in the past by explaining topics for me in bite-sized pieces, giving me practice questions with answers, and practice exams, which greatly helped me pass my math courses.
 
-## Conclusion
+My experience in ICS 314 also made me more careful when using AI suggestions in real projects. Unlike a small practice problem, changing a database, authentication system, or deployed website can affect my groupmates' code and affect the whole project. I learned to read and understand commands before running them, especially the ones that involved Prisma migrations or database resets. AI really did help point me in the right direction, but it also made me understand that I am still responsible for checking its suggestions and understanding how they could affect the rest of the project.
+
+## V. Challenges and Opportunities
+
+The main challenge I encountered with AI is that it could give an answer that was incomplete or even incorrect sometimes. There were times when it provided outdated syntax, renamed fields, affected the format of an entire file, or made suggestions that did not match the code that we had in our project. Also, in a long conversation, it could forget an earlier requirement that I said about it which affected the answer that it would give me so sometimes I would have to troubleshoot my own AI.
+
+Another challenge was knowing when to stop asking AI and attempt the problem myself. AI is convenient because it responds immediately and does not become frustrated if I ask the same question several times. However, always choosing the easiest route could prevent me from developing the patience needed for debugging and reading documentation.
+
+There are still many opportunities for AI in software engineering education. AI can explain compiler errors, generate small examples, compare two solutions, and help students identify edge cases. Activities where students test and correct AI-generated code may be especially valuable. These activities teach students that generated code must still be reviewed and verified.
+
+## VI. Comparative Analysis
+
+Traditional learning methods and AI-enhanced learning provide different benefits. Lectures, readings, practice exercises, classmates, and instructors provide structure. They introduce concepts in an intentional order and explain why those concepts matter. Working through a problem independently also makes it easier to identify what I actually understand. AI offers immediate assistance; I can request a smaller example, ask for a simpler explanation, or provide my exact error message. This can make difficult material more approachable and stop my own frustration from affecting my progress.
+
+Yet, completing an assignment with AI does not automatically lead to better knowledge or a better understanding of an assignment. Some of the concepts I remember best are the ones I struggled through, tested, and corrected myself. For me, the most effective approach was to combine both methods: learn the main concepts from the course, attempt the work independently, and then use AI to understand specific problems.
+
+## VII. Future Considerations
+
+I expect AI to become a normal software engineering tool, similar to documentation, search engines, debuggers, and code completion. Future AI tools will probably understand larger projects, identify how files depend on each other, and generate more accurate tests. Software engineering courses will need to teach students how to use these tools responsibly. Students should learn how to write focused prompts, protect private information, verify generated code, and explain their final implementation. They should also understand that agreement between multiple AI tools does not prove that an answer is correct. Future assignments could ask students to compare an independently written solution with an AI-generated solution, test both versions, and explain their differences. This would allow students to practice using AI while still developing the ability to evaluate its output and learn their own way to write code.
+
+## VIII. Conclusion
+
+My experience in ICS 314 showed me that AI is most helpful when I use it as a teammate, tutor, or debugging assistant instead of letting it control the entire project. ChatGPT helped me organize large issues, understand confusing errors, improve my writing, and look at different ways to solve a problem. However, not every suggestion was correct or matched our existing code. Even after receiving an answer, I still had to read through it, compare it with the requirements, put it in the correct file, run the tests, and fix anything that did not work. This taught me that getting the code to work is important, but understanding why it works and verifying it myself are just as important.
+
+For future software engineering courses, I think students should still be allowed to use AI as long as they are honest about how they use it and can explain their final work. Testing, understanding the code, and trying problems independently should continue to be important parts of the course. I plan to keep using AI because it can point me in the right direction when I get stuck, but I also want to become more confident in solving problems and making technical decisions on my own. AI can help me move forward, but I am still responsible for understanding what I am building and where I am going.
+
+## Use of AI
+
