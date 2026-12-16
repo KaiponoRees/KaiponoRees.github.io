@@ -136,4 +136,4 @@ My experience in ICS 314 showed me that AI is most helpful when I use it as a te
 For future software engineering courses, I think students should still be allowed to use AI as long as they are honest about how they use it and can explain their final work. Testing, understanding the code, and trying problems independently should continue to be important parts of the course. I plan to keep using AI because it can point me in the right direction when I get stuck, but I also want to become more confident in solving problems and making technical decisions on my own. AI can help me move forward, but I am still responsible for understanding what I am building and where I am going.
 
 ## Use of AI
-
+Used Grammarly to check my spelling, format, and grammar to ensure I write a cohesive and easy-to-read essay. Also, I used ChatGPT to ensure that my paragraphs were formatted correctly.
