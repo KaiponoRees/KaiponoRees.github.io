@@ -4,92 +4,109 @@ type: essay
 title: "AI as a Teammate, Not the Driver"
 # All dates must be YYYY-MM-DD format!
 date: 2026-12-15
-published: false
+published: true
 labels:
   - Artificial Intelligence
   - Software Engineering
   - ICS 314
+  - ChatGPT
+  - Github Co-Pilot
 ---
 
 <img width="750px" class="rounded float-start pe-4" src="../img/types_of_patterns.png">
 
-When getting into software engineering, I thought the term “design patterns” meant the visual design of a website, like its colors, fonts, layout, navbar, and footer. Then, when I started working on Manoa Notes Exchange, I thought a design pattern was something like making sure to use the same shade of green throughout the website or making sure every page follows the same theme. But as I continued working on this final project, I learned that design patterns are used to describe common ways of organizing code and solving problems that past developers have experienced while working in a group or on a big project.
+## I. Introduction
 
-When thinking about design patterns, it reminds me of building a waʻa, or in English, a canoe. When building a waʻa for the first time, you could try figuring out how to carve the wood or which piece goes where and hope that it will float. But the ancestors who built these canoes have already learned the most efficient way possible to make the wa’a. They understand where to hull, knows what the ʻiako, and ama purposes is, and how different parts come together.  They already faced their own challenges while making it, and we can use what they learn to improve how we make a wa’a next time. The builder can still make the final decisions about the design, but they do not need to relearn or discover every solution from the beginning. Software developers do something similar with design patterns. Instead of solving every programming problem from the beginning, they can use existing approaches that have already worked in other projects. Then use them to improve the flow of their own project. A design pattern is not a complete plan or a piece of code that can be copied into every software development assignment. It is more like a blueprint or guide that explains how different parts of a project should be organized and communicate with each other.
+For me, artificial intelligence has become a huge part of my education, especially in this software engineering class. AI tools have helped me understand code, find errors, come up with tests, organize project requirements, and figure out possible ways to approach assignments and projects. This has been especially helpful when I get stuck on one small error that prevents the rest of my project or WOD from working. Instead of spending hours stuck in the same place, AI can help point me in the right direction so I can continue working on the larger task. However, I have also learned that getting a working answer from AI does not always mean that I understand why the answer works or that I could recreate it by myself.
 
-## Finding Patterns in Our Own Project
+Throughout ICS 314, my main AI tool was ChatGPT, but I also used Claude and GitHub Copilot when ChatGPT didn't fully answer questions or troubleshoot inquiries. I mostly used it to troubleshoot errors, break large assignments into smaller steps, explain unfamiliar code, and review writing. For example, when I encountered an error while working with TypeScript, I used AI to help understand the issue, then checked its suggestion against the assignment requirements and ran the code. I found it especially useful while working with TypeScript, Next.js, Prisma, React, Jest, and Playwright. However, I still needed to compare its answers with the assignment requirements, place the changes in the correct files, run the code, and fix suggestions that didn't work. My experience showed me that AI works best as a teammate or tutor, not as the person controlling the entire project.
 
-Initially, I did not realize that my groupmates and I were already using design patterns while working on Manoa Notes Exchange. I expected to see different outlines or a formal way of doing things. But once I started looking at how our project was organized, I realized that React, Next.js, Prisma, and Auth.js already encouraged us to use these ideas. Our project, Manoa Notes Exchange, is a website that allows UH Mānoa students to find and share study materials for their different courses that they're in. Users can search for courses, upload material, bookmark resources, save courses, report content, and rate it. Administrators have additional controls for managing users, courses, semester offerings, and reported materials. All of these features could have been written inside a few very large files, but that would make the application difficult to understand, hard to change, and frustrating to use while working in a group. As we added more pages and features, we needed ways to keep our code organized. The patterns used in the project, like making different issues that we assigned ourselves, helped us separate responsibilities instead of allowing everything to become connected in one large subsection of code.
+## II. Personal Experience with AI
+
+### 1. Experience quizzes
+
+During the experience quizzes, I mostly used AI when I ran into errors that prevented me from completing the main task or moving to the next step. For example, during the unit-testing exercises, I wrote Jest tests for isPalindrome and a BankAccount class. But when I did this, Jest showed a lot of TypeScript errors. So I asked ChatGPT, “Why do describe, test, and expect have red lines underneath them in my TypeScript test file, and how can I fix it?”
+
+I did this so ChatGPT could explain to me what the problem is and steps or actions I could take to fix it, just so I'm actually able to learn how to do it other than letting ChatGPT just do it for me. When I asked it this, it said that the problem could be related to missing Jest types or my TypeScript configuration. This helped me identify the files I need to look at and fix, like the package.json, jest.config.js, and tsconfig.json. This helped me actually pinpoint what I needed to look at and work on, rather than just mindlessly trying to troubleshoot through the whole thing and hopefully find what was wrong. AI was super helpful when dealing with these problems because it helped me get past setup issues and return to the actual lesson. However, I still had to look through the possible fixes and understand why some suggestions worked while others did not. During these quizzes, I had to examine my configuration files, try each suggestion, and test everything myself to make sure the problem was actually fixed.
+
+### 2. Practice quizzes
+
+For practice quizzes or WODs, I first tried to go through the whole quiz by myself before asking AI for help, which helped me understand what I'm getting stuck on and try to figure out my own way of fixing the problem I'm running into. I feel like the main purpose of a practice quiz is to figure out what I understand and what I still need to work on before taking the real quiz on Wednesday. So if I immediately just relied on ChatGPT for the answer, then it would be doing me a disservice when I had to do the real quiz next class. But when I did get stuck, an example of what I would ask is something like, “Can you explain why this TypeScript function returns this result without rewriting the entire function for me?” This was a question I used a lot because I wanted ChatGPT to help me understand my code instead of just doing it for me, because when you do that, you essentially learn nothing. When it gave me its explanation, it allowed me to compare how it was thinking to how I was thinking and helped me learn where my understanding was wrong.
+
+This was helpful, but there was also a downside because once ChatGPT explained the answer, the problem seemed way easier than it actually was. In return, this made me feel like I understood the topic even though I might not be able to solve it again without assistance. Because of this, I always tried to attempt the practice problems on my own before using AI, or when it was over, I would use AI to help me understand how I should've been thinking about the problem, which really helped me when I had to do the real quiz next class.
+
+### 3. Quizzes
+
+For graded quizzes, I did not use AI to generate my answers, but sometimes GitHub Copilot would help me fix errors that I had in my code. But the reason I didn't want to use ChatGPT or Claude during these quizzes is that I wanted my quiz results to represent what I was able to do by myself and how I learned from the practice quizzes. So if I just relied on ChatGPT throughout the quiz, it would not help me identify which topics I understood and which ones I needed to go over later. I did use AI after a quiz to either go over concepts that I was still confused about or find out if the way I did it was actually correct. For example, I asked, “Can you explain from my code what I did correctly and how I could better improve for the next coding assignments?” ChatGPT reviewed the code that I used and explained which parts of my code were correct, what could have been written better, and where I made unnecessary mistakes. It also showed me different ways I could approach a similar problem in the future. This really helped me review my work after the quiz without just letting AI do the quiz for me. By using AI this way, I was able to learn from the mistakes I made and increase my knowledge for future assignments instead of only focusing on whether the answer I put was correct.
+
+### 4. Essays
+
+While working on essays, I used AI as a brainstorming and editing tool, which helped me get started on writing the essay. For my design-pattern essay, I first wrote to ChatGPT about examples or experiences from working with my group in Manoa Notes Exchange, while also including our reusable React components, shared Prisma client, and server actions. Then, after writing my own thoughts to help ChatGPT understand what I was going through, I asked ChatGPT questions like, “Can you help me make this paragraph shorter while also highlighting my own examples from Manoa Notes Exchange?”
+
+This was helpful for getting a base for what I should write, but I mainly used AI to improve my grammar and how to properly format my essay. However, some of the first revisions did not sound like me at all because of this; I still had to rewrite parts of the essay and make sure the examples actually came from my own experience. AI was helpful for improving the format of my writing, but it could not create my personal experiences that I dealt with. I found that the essay sounded better when I wrote my ideas first and then used ChatGPT to help improve my writing. This allowed the essays that I made to still be my own thoughts and writing instead of becoming a fully AI-generated response.
+
+### 5. Final project
+
+The final project was where I used AI the most because Manoa Notes Exchange contained a lot of different features that connected. For example, while adding the Instructor role, I asked ChatGPT, “What else do I need to do for this issue after adding INSTRUCTOR to the Prisma Role enum?” ChatGPT helped me turn the issue’s requirements into a checklist that included the database migration, server-side role checks, Admin Users tab, instructor records, course-page badge, and Playwright tests. I also asked it to only give me one step at a time so I could complete and understand each part before moving on. Another thing AI helped me with is understanding how my groupmates wrote their code, which helped me incorporate my own code when working on issues that relied on theirs.
+
+AI was also helpful when Prisma rejected my schema. I had accidentally defined uploaderId and uploader twice and incorrectly formatted one of my relations. I gave ChatGPT the whole error and my Prisma model. It pointed out which fields were duplicated and showed me how the relation needed to be formatted. I still had to make the corrections, run npx prisma format, and confirm that the schema worked.
+
+### 6. Learning a concept or tutorial
+
+I also used AI when I needed help understanding a concept that I had never seen before or was still confused about. An example of this was when I was working on the Model-View-Controller, or MVC. I asked ChatGPT, “What does MVC mean, and how does it connect to our Next.js project?” It explained that Prisma models handle the data, and React components are similar to the view the user sees. It also explained that our project does not follow MVC exactly, but it uses some of the same ideas. Connecting MVC to Manoa Notes Exchange made it much easier for me to understand the definition. But I still had to look through our code and course material because AI usually makes a concept sound simpler than it actually is. AI was really helpful with putting different concepts or tutorials in this course into demonstrations or examples for me to be able to visualize and make it easier for me to learn.
+
+### 7. Answering a question in class or in Discord
+
+I did not answer technical questions in Discord very often because I did not want to give another student information that I had not confirmed was correct. If I was preparing an explanation, I sometimes used AI to check my understanding before responding. But usually another classmate answered the question before I got to it, so I rarely used AI for this topic.
+
+### 8. Asking or answering a smart question
+
+Although I did not post any smart questions to Discord or Stack Overflow, AI helped me understand what information should be included in a smart question. Earlier in the semester, in my essay about smart questions, I talked about how I've asked, “Why does this not work?” The problem with asking something that simple is that it does not give the other person enough information to understand what I am trying to do.
+
+So, during this semester, I used ChatGPT to demonstrate what I've learned from doing the smart questions essay. For example, I asked ChatGPT, “This Playwright locator resolves to two elements. Can you explain why and show me the smallest change needed to fix the test?” Adding this information gave ChatGPT more information and helped with getting better answers from it. It also forced me to fully understand the problem before asking AI for help. This is because, while gathering the code and error messages for my prompt, I was able to ask a smart question that sometimes helped me understand how to fix the error. Learning how to provide this kind of context will also help me when asking an instructor, classmate, or another developer for help.
+
+### 9. Coding example
+
+A coding example that I have is from the final project and working on the course-page filters issue. I asked ChatGPT, “Can you show me a simple TypeScript example of filtering an array by semester, instructor, and type?” This question showed me how to use different filter conditions and empty filters to display everything again. This helped me understand it better before adding my own code to the CourseDetail.tsx. This was helpful because it didn't give me a full answer, so I could not simply copy and paste the example directly because I still had to match the project's property names, connect the filters to the dropdowns, and run my own test to make sure everything worked together.
+
+### 10. Explaining code
+
+AI was a big help when I needed to understand code from either a class template, another group member, or an issue of the project I had not worked on before. For example, I asked ChatGPT, “Can you explain what this code does step by step and why it uses upsert?” It explained that an upsert uses an existing database record when it is found and creates one when it does not exist. This helped me understand my group mates' seed script, instructor records, and semester offerings without creating duplicate information.
+
+### 11. Writing code
+
+During this course, I used AI frequently, especially on the final project, to help me draft parts of my code, but I used the code that it generated as a starting point or mock-up, not just making AI do the assignment or project for me. An example of this is for the bookmark feature: I asked ChatGPT to help create a toggleBookmark server action that added or removed a bookmark. And even though the code was great, I still had to create the Prisma Bookmark model and migration, connect the button to the course page, display bookmarks on My Home, handle signed-out users, and write a Playwright test. The generated code also did not always match our project’s names or structure, so I had to make adjustments and test how it worked with the rest of the application.
+
+### 12. Documenting code
+
+I used AI to help me improve comments and documentation when I understood the code but needed a better way of explaining it. For example, I asked ChatGPT, “Can you write a short comment explaining that uploaderId comes from the signed-in session and never from the form?” This explained an important security topic because accepting the ID from the form could allow someone to use another user account to upload material when they really didn't. But in doing this, AI would sometimes create comments that were way too long or just repeated what was actually needed. So in return, I still had to shorten them and decide which comments would actually help my other groupmates understand what the problem is and different ways they can go about fixing it.
+
+### 13. Quality assurance
+
+Quality assurance was one of the most useful ways I used AI during ICS 314. Whenever I received an ESLint, TypeScript, Prisma, Jest, or Playwright error that I did not understand, I would provide the complete message and ask ChatGPT to explain it.
+
+For example, one of our Playwright tests failed because getByLabel('Instructor') resolved to two elements. I asked ChatGPT to explain the strict-mode violation. It suggested using a more specific locator, such as:
+
+adminPage.getByLabel('Instructor', { exact: true })
+
+I then changed the test and ran it again in Chromium, Firefox, and WebKit to make sure the issue was actually fixed. In another situation, TypeScript warned me that updatedAt was defined but never used. ChatGPT helped me identify where the variable came from, but I still had to decide whether I should remove it or whether I had forgotten to display it.
+
+AI was helpful because it translated complicated error messages into explanations that were easier for me to understand. However, it sometimes focused only on making the error disappear. I still had to understand why the error happened and make sure the fix did not create another problem somewhere else.
+
+### 14. Other uses in ICS 314 not listed
+
+Another major way I used AI was for project planning. Some of our GitHub issues included database changes, interface requirements, security checks, and Playwright tests all in the same issue, which could become overwhelming. Because of this, I asked ChatGPT, “Starting from the fourth step, tell me what I need to add, and only give me the next step when I ask.” Working through one step at a time helped me understand each change and made it easier to identify the cause of an error instead of changing several files at once.
+
+I also used AI during the email-validation unit-testing activity. The first version accepted a dollar sign when it should not have, while my next correction became too strict and rejected valid characters such as plus signs, apostrophes, and exclamation points. The instructor tests helped me identify these mistakes and improve the function. This experience showed me that AI can provide code that looks correct while still misunderstanding the requirements. AI gave me a useful starting point, but the Jest tests were what actually proved whether the implementation worked correctly.
 
 ## Building the Website From Components
 
-The main pattern I saw the most while working on our project is the Component pattern. React applications are created by separating a website into smaller reusable components that can be called later in other pages. For example, instead of writing the same navigation bar, footer, form, or card on every single page, which would cause a lot of confusion and a lot of coding headaches, all we have to do is create the component once and then reuse it wherever it is needed.
-
-For example, our Navbar.tsx, which is what I worked on the most, is a component that controls our site's navigation links at the top of the website. It also displays links such as My Home, Search Courses, and Upload when a user is signed in. If the signed-in user is an administrator, the component also displays the Admin link. Our Navbar also has our site logo and design backdrop that makes our site more interesting.
-
-Here is a dumbed-down example of this:
-
-```html
-{currentUser && (
-  <>
-    <Nav.Link href="/home">My Home</Nav.Link>
-    <Nav.Link href="/search">Search Courses</Nav.Link>
-    <Nav.Link href="/upload">Upload</Nav.Link>
-  </>
-)}
-
-{currentUser && role === 'ADMIN' && (
-  <Nav.Link href="/admin">Admin</Nav.Link>
-)}
-```
-
-This component can be shown on every page through the main application layout. If we want to change the name of a link or add a new page, we can update the navbar in one place instead of having to search through every page of the website.
-
-Also, our Footer.tsx follows the same pattern as the Navbar.tsx. We created one footer component containing the project description, course links, upload link, privacy link, project home page, and GitHub organization. Before using reusable components, I was trying to make sure to repeat the same HTML on multiple pages. This caused a lot of problems in the past because I would update one copy and forget to update the others, or I would be rushing to add my HTML on each page and then forget to save it on each page, which caused me to have to redo it again because it didnt save. The Component pattern helped prevent this problem and made our website more consistent.
-
 ## Sharing One Database Connection
-
-Another pattern in Manoa Notes Exchange is the Singleton pattern. A Singleton is used when an application should have one shared instance of something instead of creating a new copy every time it is needed. Our project uses Prisma to communicate with the PostgreSQL database. The Prisma setup creates and exports one configured client:
-
-```html
-const adapter = new PrismaPg({ connectionString });
-const prisma = new PrismaClient({ adapter });
-
-export { prisma };
-```
-
-Other files can import this Prisma client when they need access to users, courses, materials, instructors, bookmarks, or semester offerings. Without this shared setup, every file could create its own Prisma client and database connection. That would repeat configuration code and could create more connections than the application needs. By placing the setup in one file, the project has one consistent way to communicate with the database.
-
-The Singleton pattern is helpful in this situation, but I also learned that it should not be used for everything. A database client makes sense as a shared resource. Information that belongs to an individual user, form, or page should not automatically become one global object. The pattern is useful when it solves a specific problem, not just because a developer knows its name.
 
 ## Hiding Complicated Steps Behind Server Actions
 
-The server actions in dbActions.ts remind me of the Facade pattern. A facade provides a simpler way to access a more complicated system. The user of the facade does not need to understand every internal step as long as they know how to use its public function.
-
-For example, when someone uploads course material, the form calls our addMaterial server action. Behind the action, several things have to happen. The application must check whether the user is signed in, validate the form, find the user in the database, verify the selected course offering, and create the material. The form does not perform all of these operations itself; it sends the information to one function and receives either a successful result or an error message, which makes it super helpful when troubleshooting:
-
-```html
-  export type AddMaterialResult =
-  | { ok: true }
-  | { ok: false; message: string };
-```
-
-This made our form code easier to follow because it did not need to contain authentication, validation, and database code all in the same file. It also improved security because important checks happen on the server instead of us just trusting the information sent by the browser. We use a similar approach for actions such as creating users, adding course offerings, changing passwords, and bookmarking materials. The server actions give the rest of our application a simpler way to go through these different processes.
-
 ## Keeping Different Responsibilities Separate
-
-Manoa Notes Exchange also follows a layered structure that our team took when working on past assignments; our pages and components handle what the user sees while our server actions handle application behavior and database changes. Prisma handles stored data, while Auth.js manages authentication and session information. This structure shares ideas with Model-View-Controller, even though a Next.js project does not follow traditional Model-View-Controller (MVC) exactly. Prisma models represent the application’s stored information. React components act as the view, and server actions perform some of the work normally associated with controllers.
-
-Separating these responsibilities made the project easier for our team to work on because it cleaned up our code and also gave us a better flow on how to code during the rest of our assignment. A person changing the appearance of a course card should not need to rewrite the database model. Someone changing a database query should not need to redesign the entire page. The layers still communicate with one another, but each part has a more specific responsibility. I also learned that we should not force a pattern into the project just so we can say we used it. A design pattern should solve an actual problem. Giving every file the name of a pattern would not automatically make the code organized. The pattern only becomes useful when its structure helps developers understand, reuse, or change the application.
 
 ## Why Choosing the Right Patterns Matters
 
-Design patterns give developers a shared way of doing things and also help reduce repeated code, especially when multiple people are working on the same project at the same time. During the development of Manoa Notes Exchange, my group members worked on authentication, database tables, course pages, upload forms, bookmarks, and administrative features. Using reusable components and separating responsibilities made it easier to combine our work. Instead of rewriting the navbar and footer on every page, we reused their components. We also imported one shared Prisma client instead of creating a new database connection in every file, while server actions handled authentication, validation, and database operations outside of our forms.
-
-However, learning the names of patterns such as Singleton, Facade, and Component is not a requirement or enough. Developers also need to understand what problem each pattern solves and whether it is appropriate for their project or not. Using too many layers can make a small application way more confusing, while turning everything into a Singleton can create global state that is difficult to test. Similar to Bootstrap, design patterns should be treated as useful tools rather than something that you have to follow.
-
-Working on Manoa Notes Exchange showed me that design patterns are not only ideas found in textbooks. We used them in a real project, even when we did not immediately recognize their names. Components helped us reuse interface elements, the Singleton pattern gave us one Prisma client, server actions acted as facades, and React state followed ideas from the Observer pattern. These patterns were useful because they solved actual problems in our project, not simply because I knew their names.
-
 ## Conclusion
-
-When I first learned about design patterns, I thought they were pieces of code that developers copied into their projects, but I now understand that they are proven approaches for organizing software and solving common problems. In Manoa Notes Exchange, the Component pattern organized our navbar, footer, forms, and cards; the Singleton pattern gave us a shared Prisma client; server actions acted as Facades. Similar to building a waʻa, each part of the application has its own purpose but must connect correctly with the others. Design patterns did not build the project for us, but they gave us useful starting points and helped me better understand and explain how our code works.
