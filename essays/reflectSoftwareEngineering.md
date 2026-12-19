@@ -20,6 +20,8 @@ ICS 314 opened my eyes to the fact that software engineering is more about how p
 
 ## Turning a Large Project Into Smaller Issues
 
+<img width="700px" class="rounded float-start pe-4" src="../img/agileProjectManagement.png">
+
 Agile Project Management is a part of developing software through smaller and more manageable pieces instead of trying to brute-force the entire project at once. A group creates part of the project, tests it, receives feedback from other group members, and then improves it during the next stage. This makes it so the project can change as the team learns more about the problem, what users actually need, and what they need to fix. This makes it easier for groups to catch and fix problems before it interferes with other parts in the project. This is super helpful while working on larger projects because if a group just tried to go through the whole web development portion without breaking it up, problems would arise during testing, making it harder to pinpoint what the error is.
 
 During this course, while working on the final project, my group and I followed a more specific style called Issue-Driven Project Management. This style is where work, priorities, and progress are organized around discrete "issues" (tasks, bugs, features, or user comfort) rather than a bulky plan. Instead of making or viewing Manoa Notes Exchange as one big assignment, we created GitHub issues for individual features, improvements, and accessibility. Each issue that we would pick would give a rundown on what needed to be completed, which files might be changed, what other issues it depended on, and the conditions that had to be met before it could be marked as done.
