@@ -2,16 +2,19 @@
 layout: project
 type: project
 image: img/ICS481_HW1_Hrees_3.png
-title: "ICS481 Project Animation"
-date: 2026/09/15
+title: "Manoa Notes Exchange"
+date: 2026/12/12
 published: false
 labels:
-  - Lisp
-  - Aquamacs
-  - Programming
-  - Animation
-  - Interactive
-summary: "An interactive 2D graphics project using Common Lisp and OpenGL to create colorful shape patterns, scenes, and animations."
+  - Next.js
+  - TypeScript
+  - React
+  - Prisma
+  - PostgreSQL
+  - Playwright
+  - Software Engineering
+  - ICS314 Final Project
+summary: "A full-stack web application that allows UH Mānoa students to find, share, rate, and bookmark study materials for their courses."
 ---
 ## My Thoughts on the Assignment
 
