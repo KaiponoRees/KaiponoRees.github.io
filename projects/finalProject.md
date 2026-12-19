@@ -22,7 +22,7 @@ Manoa Notes Exchange is a web application that my group created for our final pr
 
 The application also has different permissions depending on the user’s role. Students can upload and interact with materials, instructors can help manage materials from courses they teach, and administrators can manage users, courses, instructors, semester offerings, and reports. This made the project much more than a simple website because we had to connect the interface, authentication, server actions, and database while also making sure users could only access the features allowed by their role.
 
-<img class="img-fluid" src="../img/lispPicture2.png">
+<img class="img-fluid rounded" src="../img/landingPage.png" alt="Manoa Notes Exchange home page">
 
 *The Manoa Notes Exchange home page with our custom navigation bar, logo, and Hawaiʻi-inspired design.*
 
@@ -34,35 +34,42 @@ Before this project, I had mostly worked on smaller assignments where the code w
 
 ## My Contributions
 
-One of my biggest contributions was helping give Manoa Notes Exchange its own visual identity. I worked on the navbar and footer and used our green color theme with a hibiscus background. I also added white text with shadows and outlines so it could still be read clearly over the background image. I helped create and add our circular favicon and logo so the website did not look like the original class template.
+- **Issue #29 — Site colors and styling:** Updated the site’s colors, buttons, navbar, footer, floral background, and text contrast.
+- **Issue #30 — Account and error pages:** Updated Sign In, Sign Up, Change Password, Sign Out, Not Found, and Not Authorized pages.
+- **Issue #35 — Instructor role:** Added the Instructor role, instructor account connections, badges, and course-management permissions.
+- **Issue #36 — Bookmarks:** Made the Bookmark button functional and displayed the user’s real bookmarks on My Home.
+- **Issue #51 — Course-page filters:** Added filtering by semester, instructor, and material type, along with rating-based sorting.
 
-I also worked on making the account pages match the rest of our website. This included the Sign In, Sign Up, Change Password, Sign Out, Not Found, and Not Authorized pages. I changed the layouts so the forms worked better on phones, fixed wording and spacing problems, updated the buttons, and helped display an error when someone entered the wrong email or password. These changes were small compared to some of the database features, but they were important because these are some of the first pages a new user sees.
+One of my biggest contributions was giving Manoa Notes Exchange its own visual identity. I customized the navbar and footer with our green color theme, hibiscus background, readable text effects, logo, and favicon. I also updated the account and error pages with responsive layouts, clearer wording, improved buttons, and better error messages so they matched the rest of the website.
+
+<img class="img-fluid rounded" src="../img/signinPage.png" alt="Manoa Notes Exchange sign-in page">
+<img class="img-fluid rounded" src="../img/signupPage.png" alt="Manoa Notes Exchange sign-up page">
+
+*The updated Sign Up page with a responsive layout, validation, and the option to request instructor access.*
+
+Another major feature I worked on was the Instructor role. I updated the Prisma schema, added instructor requests to Sign Up, and helped create an Admin Users tab where requests could be approved or dismissed. I also helped add Instructor badges and course-management permissions. To keep these features secure, the server checks the user’s role and confirms that the instructor is connected to the course they are trying to manage.
+
+<img class="img-fluid rounded" src="../img/adminUserPage.png" alt="Admin Users tab with instructor requests, users, and ratings">
+
+*The Admin Users tab, where an administrator can review accounts and instructor requests.*
+
+I made the Bookmark button functional so signed-in users can save or remove materials, and I updated My Home to display their real bookmarks from the database. I also replaced the Profile page’s sample information with the user’s real email, role, uploads, and ratings while protecting the Profile pages from signed-out visitors. Finally, I added course-page filters for semester, instructor, and material type, along with sorting by rating.
+
+<img class="img-fluid rounded" src="../img/materialRatingPage.png" alt="Course page with material filters, ratings, and bookmarks">
+
+*The course page allows students to filter materials by instructor, type, and semester while also viewing ratings and bookmarking resources.*
 
 ## Problems and Challenges
 
-One of my biggest challenges was understanding how many files could be connected to one feature. For example, adding bookmarks required changes to the Prisma schema, a migration, a server action, the course-page button, My Home, and the Playwright tests. If one part was missing, the feature would not fully work.
+One of my biggest challenges was understanding how many files could be connected to one feature. For example, bookmarks required changes to the Prisma schema, server actions, course page, My Home, and Playwright tests. I also ran into Prisma and TypeScript errors, such as duplicate fields and an incorrectly formatted relation, which I fixed by reading the errors and running npx prisma format.
 
-I also ran into several Prisma and TypeScript errors. At one point, I accidentally defined `uploaderId` and `uploader` twice in the Material model and incorrectly formatted a Prisma relation. Prisma would not format the schema until those problems were fixed. I had to carefully read the error message, remove the duplicate fields, correct the relation, and run `npx prisma format` again.
-
-Testing was another challenge. Some Playwright tests passed in one browser but failed in another, and some locators matched more than one element. For example, `getByLabel('Instructor')` matched both the instructor dropdown and the new instructor name input. I had to make the locator more specific and run the tests again in Chromium, Firefox, and WebKit.
-
-Working in a group also meant that I had to be careful when changing shared files such as `dbActions.ts`, `schema.prisma`, and `AdminDashboard.tsx`. Another team member could be working on the same file for a different issue. I learned to pull the latest changes, keep my work inside my own branch, review the differences, and resolve conflicts carefully before merging.
+Testing and teamwork created additional challenges. Some Playwright tests behaved differently across browsers, and certain locators matched multiple elements. I also had to be careful when editing shared files that my teammates might be working on. This taught me to pull the latest changes, work in my own branch, test everything, and review conflicts carefully before merging.
 
 ## What I Learned
 
-This project helped me understand that software engineering involves much more than making a website look good or writing code that works on my computer. A full feature needs a clear requirement, an organized implementation, server-side security checks, database support, testing, and documentation.
+This project taught me that software engineering involves more than making a website look good or getting code to work on my computer. A complete feature needs clear requirements, organized code, database support, testing, documentation, and server-side security. I also learned that the server should not automatically trust information from a form. User identities and permissions should be checked through the signed-in session because hiding a button does not prevent someone from sending a request directly.
 
-I learned that the server should not automatically trust information sent by a form. For example, the uploader’s identity should come from the signed-in session instead of an ID submitted through the browser. Permissions should also be checked on the server because hiding a button does not prevent someone from sending a request directly.
-
-I also learned how important database migrations are. Changing `schema.prisma` changes what the application expects the database to contain, but it does not automatically update every database. The local and deployed databases both need the correct migration. This taught me to check which database a command is targeting before running it, especially when using Prisma migration or reset commands.
-
-Another important lesson was how to work on a shared project. GitHub issues helped us divide large features into smaller tasks, branches allowed us to work without immediately affecting the main project, and pull requests gave us a chance to review the changes before merging. Something working in my local environment did not always mean that it would work for my teammates, in a fresh database, or on the deployed website.
-
-## What I Would Do Differently
-
-If I worked on this project again, I would spend more time planning how a feature connects to the rest of the application before I started writing code. There were times when I focused on the component first and later realized that the feature also needed a database migration, server action, permission check, or test.
-
-I would also test features earlier instead of waiting until most of the implementation was finished. Testing each smaller step would make it easier to identify which change caused an error. I would also communicate with my teammates earlier whenever an issue involved files that several people were editing.
+I also learned the importance of database migrations and teamwork. Local and deployed databases must receive the correct migrations, so I needed to check which database a command targeted before running it. GitHub issues helped us divide large features, while branches and pull requests allowed us to safely develop and review changes. Most importantly, I learned that something working locally does not guarantee that it will work for my teammates or on the deployed website.
 
 ## What I Would Do With More Time
 
