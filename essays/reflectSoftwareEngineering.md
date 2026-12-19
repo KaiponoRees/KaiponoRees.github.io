@@ -36,6 +36,8 @@ Issue-driven project management can also be used for more than just web developm
 
 ## Keeping Track of a Changing Project
 
+<img width="750px" class="rounded float-start pe-4" src="../img/configuration-management.png">
+
 Another important topic I learned throughout this class was configuration management. Configuration management is basically the process of keeping track of the different parts, versions, and branches of a project so that the software can remain as organized as possible as it changes. This topic includes things like source code, dependencies, configuration files, database schemas, environment variables, and deployment settings. All of these fall under ensuring the workspace is as organized as possible so each group mate knows where everything is or what has already been done.
 
 Before I took this class, I only thought of Git as a place to save code online or a place where you can get better at learning different coding languages. But during the final Manoa Notes Exchange project, I learned that Git and GitHub also help a team control and manage how different changes enter a shared project like this one. We first created branches for individual issues that we worked on, made commits as we worked, pushed the branches to GitHub, and then used its pull requests feature before merging our changes into the main branch.
