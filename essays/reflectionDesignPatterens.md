@@ -4,7 +4,7 @@ type: essay
 title: "Patterns That Keep Software Afloat"
 # All dates must be YYYY-MM-DD format!
 date: 2026-12-03
-published: ture
+published: true
 labels:
   - Design Patterns
   - Software Engineering
