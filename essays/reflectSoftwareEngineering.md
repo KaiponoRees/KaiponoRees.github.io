@@ -50,6 +50,8 @@ This idea and topic apply to almost every kind of software project or group proj
 
 ## Coding for Other People, Not Only the Computer
 
+<img width="750px" class="rounded float-start pe-4" src="../img/coding-standards.png">
+
 The third topic that really changed how I thought about software development was coding standards. Coding standards, in short, are shared rules for how code should be written and organized. These rules cover things like formatting, naming, file organization, comments, TypeScript types, and ways of avoiding common programming mistakes that we all make. At the beginning of this semester, some of the coding-standard rules felt unnecessary to me. I thought, like, why do I need to change the way I write code when it works for me? Because if a program works, I did not always understand why spacing, line length, quotation marks, or variable names mattered so much. But only after working on this project did I realize that code is not only written to get the outcome you wanted on the computer. It is also written for groupmates who have to read/understand it and for whoever has to maintain the code later.
 
 In this class, we used ESLint to check our code for coding formats and errors. The warnings that ESLint gave involved formatting, while others identified issues such as unused variables, missing types, or code that might behave unexpectedly. For example, again while working on the Profile page, ESLint warned that updatedAt was defined but never used. I had to check whether I had forgotten to use the value or if it should be removed. Fixing the warning message made the code clearer and prevented unused information from being passed through the application, which made it easier for my groupmates to understand.
