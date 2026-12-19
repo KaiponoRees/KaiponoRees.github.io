@@ -49,7 +49,7 @@ One of my biggest contributions was giving Manoa Notes Exchange its own visual i
 
 Another major feature I worked on was the Instructor role. I updated the Prisma schema, added instructor requests to Sign Up, and helped create an Admin Users tab where requests could be approved or dismissed. I also helped add Instructor badges and course-management permissions. To keep these features secure, the server checks the user’s role and confirms that the instructor is connected to the course they are trying to manage.
 
-<img class="img-fluid rounded" src="../img/adminUserPage.png" alt="Admin Users tab with instructor requests, users, and ratings">
+<img class="img-fluid rounded" src="../img/adiminUserPage.png" alt="Admin Users tab with instructor requests, users, and ratings">
 
 *The Admin Users tab, where an administrator can review accounts and instructor requests.*
 
