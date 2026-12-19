@@ -4,7 +4,7 @@ type: essay
 title: "AI as a Teammate, Not the Driver"
 # All dates must be YYYY-MM-DD format!
 date: 2026-12-15
-published: true
+published: false
 labels:
   - Artificial Intelligence
   - Software Engineering
