@@ -1,7 +1,7 @@
 ---
 layout: project
 type: project
-image: img/manoaNotesexchange.png
+image: img/icon.png
 title: "Manoa Notes Exchange"
 date: 2026/12/12
 published: true
