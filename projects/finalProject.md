@@ -4,7 +4,7 @@ type: project
 image: img/manoaNotesexchange.png
 title: "Manoa Notes Exchange"
 date: 2026/12/12
-published: false
+published: true
 labels:
   - Next.js
   - TypeScript
